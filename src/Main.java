@@ -1,26 +1,24 @@
+import java.util.ArrayList;
+
 public class Main {
     public static void main(String[] args) {
 
 
 
-        Circulo c = new Circulo(2,"Circulo 1");
-        Rectangulo r = new Rectangulo(3,4,"Cuadrado 1");
-        Triangulo t = new Triangulo(1,2,3,"Triangulo 1");
+        Figura c = new Circulo(2,"Circulo 1");
+        Figura cc = new Rectangulo(3,4,"Cuadrado 1");
+        Figura t = new Triangulo(1,2,3,"Triangulo 1");
 
-        System.out.println(c.calcularPerimetro());
-        System.out.println(c.calcularArea());
-        c.dibujar();
-        c.mostrar();
+        ArrayList<Figura> figuras = new ArrayList<Figura>();
+        figuras.add(c);
+        figuras.add(cc);
+        figuras.add(t);
 
-        System.out.println(r.calcularPerimetro());
-        System.out.println(r.calcularArea());
-        r.dibujar();
-        r.mostrar();
-
-        System.out.println(t.calcularPerimetro());
-        System.out.println(t.calcularArea());
-        t.dibujar();
-        t.mostrar();
-
+        for (Figura figura : figuras){
+            System.out.println(figura.calcularPerimetro());
+            System.out.println(figura.calcularArea());
+            figura.mostrar();
+            ((Dibujable)figura).dibujar();
+        }
     }
 }
